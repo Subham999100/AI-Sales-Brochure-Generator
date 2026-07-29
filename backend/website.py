@@ -1,0 +1,20 @@
+from config import HEADERS
+import requests
+from bs4 import BeautifulSoup
+
+class Website:
+    def __init__(self, url):
+        self.url = url
+        response = requests.get(url, headers=HEADERS)
+        self.body = response.content
+        soup = BeautifulSoup(self.body, 'html.parser')
+        self.title = soup.title.string if soup.title else "No title Found"
+        if soup.body:
+            for irrelevant in soup.body(["script", "style", "img","input"]):
+                irrelevant.decompose()
+            self.text = soup.body.get_text(separator="\n",strip=True)
+        else:
+            self.text = ""
+        
+        links = [link.get('href') for link in soup.find_all('a')]
+        self.links = [link for link in links if link ]
