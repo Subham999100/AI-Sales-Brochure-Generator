@@ -93,8 +93,10 @@ if generate:
     else:
         with st.spinner("🧠 AI is analyzing the website..."):
             try:
+                BACKEND_URL = "https://your-render-app.onrender.com"
                 response=requests.post(
-                    "http://127.0.0.1:8000/generate-brochure",json={"url":url}
+                    f"{BACKEND_URL}/generate-brochure",
+                    json={"url": url}
                 )
                 data=response.json()
                 if data["success"]:
